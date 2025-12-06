@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Квиз | Безопасность РФ</title>
+    <link rel="stylesheet" href="style2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <!-- Хедер -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>Безопасность<span class="highlight">.РФ</span></h1>
+            </div>
+            <div class="tagline">
+                <p>Противодействие терроризму и экстремизму</p>
+            </div>
+        </header>
+
+        <!-- Основной контент -->
+        <main>
+            <!-- Экран приветствия -->
+            <section id="welcome-screen" class="screen active">
+                <div class="welcome-card">
+                    <div class="welcome-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2>Проверь свои знания</h2>
+                    <p class="welcome-text">
+                        Этот квиз поможет вам разобраться в важных вопросах безопасности, 
+                        противодействия терроризму и экстремизму в Российской Федерации.
+                    </p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-random"></i>
+                            <span>Случайный порядок вопросов</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>Подробные объяснения</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Анализ результата</span>
+                        </div>
+                    </div>
+                    
+                    <div class="settings">
+                        <div class="setting-item">
+                            <label for="question-count">Количество вопросов:</label>
+                            <select id="question-count">
+                                <option value="10">10 вопросов</option>
+                                <option value="15" selected>15 вопросов</option>
+                                <option value="20">20 вопросов</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="timer-toggle" checked>
+                                Включить таймер (30 сек на вопрос)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button id="start-btn" class="btn-primary">
+                        <i class="fas fa-play"></i> Начать квиз
+                    </button>
+                    
+                    <div class="legal-note">
+                        <p><small>Материалы соответствуют ФЗ-35 "О противодействии терроризму" и ФЗ-114 "О противодействии экстремистской деятельности"</small></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Экран квиза -->
+            <section id="quiz-screen" class="screen">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <div class="timer" id="timer">30</div>
+                        <div class="progress-container">
+                            <div class="progress-text">
+                                Вопрос <span id="current-question">1</span> из <span id="total-questions">15</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-header">
+                        <span class="question-number" id="question-number">01</span>
+                        <div class="category-badge" id="question-category">Законодательство</div>
+                    </div>
+                    
+                    <h2 id="question-text" class="question-text"></h2>
+                    
+                    <div id="options-container" class="options-grid"></div>
+                    
+                    <div id="feedback" class="feedback-card">
+                        <div class="feedback-header">
+                            <i class="fas fa-info-circle"></i>
+                            <h3>Объяснение</h3>
+                        </div>
+                        <p id="feedback-text"></p>
+                    </div>
+                    
+                    <div class="quiz-controls">
+                        <button id="next-btn" class="btn-secondary" disabled>
+                            <i class="fas fa-arrow-right"></i> Следующий вопрос
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Экран результатов -->
+            <section id="results-screen" class="screen">
+                <div class="results-card">
+                    <div class="results-header">
+                        <div class="results-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h2>Результаты квиза</h2>
+                    </div>
+                    
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <div class="score-value" id="score-value">0</div>
+                            <div class="score-total">из <span id="max-score">15</span></div>
+                        </div>
+                        
+                        <div class="score-breakdown">
+                            <div class="breakdown-item correct">
+                                <span>Правильно</span>
+                                <span id="correct-count">0</span>
+                            </div>
+                            <div class="breakdown-item incorrect">
+                                <span>Неправильно</span>
+                                <span id="incorrect-count">0</span>
+                            </div>
+                            <div class="breakdown-item time">
+                                <span>Среднее время</span>
+                                <span id="average-time">0с</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="results-message">
+                        <h3 id="result-title"></h3>
+                        <p id="result-text"></p>
+                    </div>
+                    
+                    <div class="improvement-tips" id="improvement-tips">
+                        <h4><i class="fas fa-lightbulb"></i> Рекомендации для улучшения:</h4>
+                        <ul id="tips-list"></ul>
+                    </div>
+                    
+                    <div class="results-actions">
+                        <button id="restart-btn" class="btn-primary">
+                            <i class="fas fa-redo"></i> Пройти ещё раз
+                        </button>
+                        <button id="review-btn" class="btn-secondary">
+                            <i class="fas fa-chart-bar"></i> Посмотреть ошибки
+                        </button>
+                    </div>
+                    
+                    <div class="share-section">
+                        <p>Поделиться результатом:</p>
+                        <div class="share-buttons">
+                            <button class="share-btn" data-platform="vk">
+                                <i class="fab fa-vk"></i>
+                            </button>
+                            <button class="share-btn" data-platform="telegram">
+                                <i class="fab fa-telegram"></i>
+                            </button>
+                            <button class="share-btn" data-platform="twitter">
+                                <i class="fab fa-twitter"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Футер -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">ФЗ-35 "О противодействии терроризму"</a>
+                    <a href="#" class="footer-link">ФЗ-114 "О противодействии экстремистской деятельности"</a>
+                    <a href="#" class="footer-link">Сайт Национального антитеррористического комитета</a>
+                </div>
+                <div class="footer-info">
+                    <p>© 2024 Образовательный проект. Информация предоставлена в ознакомительных целях.</p>
+                    <p class="emergency-contacts"><i class="fas fa-phone-alt"></i> Экстренные службы: 112 | 102</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+</html>
